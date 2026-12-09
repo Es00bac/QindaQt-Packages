@@ -2,6 +2,19 @@
 set -euo pipefail
 DEST=/mnt/storage/qindaqt-distro-packages
 STAGE=/tmp/qindaqt-mirror-meta
+
+rsync_retry() {
+  local attempt=1
+  while [ "$attempt" -le 6 ]; do
+    if rsync --partial -e "ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=6" "$@"; then
+      return 0
+    fi
+    echo ">>> rsync transient failure (attempt $attempt/6), retrying in 5s..." >&2
+    sleep 5
+    attempt=$((attempt + 1))
+  done
+  return 1
+}
 rm -rf "$STAGE"
 mkdir -p "$STAGE/ubuntu/26.10" "$STAGE/arch" "$STAGE/fedora/45" "$STAGE/gentoo"
 
@@ -169,28 +182,28 @@ echo "=== Preparing target directories on hostinger-vps ==="
 ssh -n hostinger-vps 'mkdir -p /var/www/sloom.studio/html/qindaqt/mirror/{ubuntu/26.10,arch/x86_64,fedora/45/x86_64,gentoo}'
 
 echo "=== Rsyncing Ubuntu 26.10 APT repo ==="
-rsync -ah --info=progress2 --delete "$DEST/ubuntu-26.10-amd64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/ubuntu/26.10/
-rsync -ah "$DEST/ubuntu-26.10-amd64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} "$STAGE/ubuntu/26.10/"* \
+rsync_retry -ah --info=progress2 --delete "$DEST/ubuntu-26.10-amd64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/ubuntu/26.10/
+rsync_retry -ah "$DEST/ubuntu-26.10-amd64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} "$STAGE/ubuntu/26.10/"* \
   hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/ubuntu/26.10/
 
 echo "=== Rsyncing Arch Linux Pacman repo ==="
-rsync -ah --info=progress2 --delete "$DEST/arch-x86_64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/arch/x86_64/
-rsync -ah "$DEST/arch-x86_64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} \
+rsync_retry -ah --info=progress2 --delete "$DEST/arch-x86_64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/arch/x86_64/
+rsync_retry -ah "$DEST/arch-x86_64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} \
   hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/arch/x86_64/
-rsync -ah "$STAGE/arch/qindaqt-pacman.conf" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/arch/
+rsync_retry -ah "$STAGE/arch/qindaqt-pacman.conf" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/arch/
 
 echo "=== Rsyncing Fedora 45 DNF5 repo ==="
-rsync -ah --info=progress2 --delete "$DEST/fedora-45-x86_64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/fedora/45/x86_64/
-rsync -ah "$DEST/fedora-45-x86_64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} \
+rsync_retry -ah --info=progress2 --delete "$DEST/fedora-45-x86_64/qindaqt-repo/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/fedora/45/x86_64/
+rsync_retry -ah "$DEST/fedora-45-x86_64/"{install.sh,README.md,SHA256SUMS,verification-report.txt,recipes} \
   hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/fedora/45/x86_64/
-rsync -ah "$STAGE/fedora/45/qindaqt.repo" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/fedora/45/
+rsync_retry -ah "$STAGE/fedora/45/qindaqt.repo" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/fedora/45/
 
 echo "=== Rsyncing Gentoo overlay, binhost, pubkey, and distfiles ==="
-rsync -ah --info=progress2 --delete "$DEST/gentoo-amd64/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/gentoo/
-rsync -ah "$STAGE/gentoo/qindaqt-overlay.conf" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/gentoo/
+rsync_retry -ah --info=progress2 --delete "$DEST/gentoo-amd64/" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/gentoo/
+rsync_retry -ah "$STAGE/gentoo/qindaqt-overlay.conf" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/gentoo/
 
 echo "=== Rsyncing mirror landing page & setting permissions ==="
-rsync -ah "$STAGE/index.html" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/index.html
+rsync_retry -ah "$STAGE/index.html" hostinger-vps:/var/www/sloom.studio/html/qindaqt/mirror/index.html
 ssh -n hostinger-vps 'chown -R www-data:www-data /var/www/sloom.studio/html/qindaqt && chmod -R a+rX /var/www/sloom.studio/html/qindaqt && df -h / && du -sh /var/www/sloom.studio/html/qindaqt/mirror/*'
 rm -rf "$STAGE"
 echo "=== VPS MIRROR DEPLOYMENT COMPLETE ==="
