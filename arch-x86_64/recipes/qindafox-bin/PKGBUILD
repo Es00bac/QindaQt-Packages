@@ -1,0 +1,35 @@
+pkgname=qindafox-bin
+pkgver=155.0.1
+pkgrel=2
+pkgdesc="Firefox 155.0.1 adapted for QindaQt / QindaWeb with native launcher"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaQt_Apps"
+license=(MPL-2.0 GPL-2.0-only LGPL-2.1-only GPL-3.0-or-later)
+options=(!strip)
+depends=(
+  qt6-base gtk3 cairo gdk-pixbuf2 pango glib2 alsa-lib fontconfig freetype2
+  ffmpeg dbus psmisc libx11 libxcomposite libxcursor libxdamage libxext
+  libxfixes libxi libxrandr libxrender libxcb at-spi2-core
+)
+build() {
+  rm -rf qfox-src qfox-build
+  cp -a /build/overlay-assets/qindafox-src qfox-src
+  cmake -B qfox-build -S qfox-src -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    -DQINDAFOX_FIREFOX_DIR=/opt/qindafox
+  cmake --build qfox-build --target qindafox
+}
+package() {
+  install -dm755 "$pkgdir/opt"
+  tar --zstd -xf /build/qindafox-runtime-155.0.1.tar.zst -C "$pkgdir/opt"
+  echo "This installation is managed by pacman." > "$pkgdir/opt/qindafox/is-packaged-app"
+  install -Dm755 qfox-build/qindafox "$pkgdir/usr/libexec/qindafox/qindafox-launcher"
+  install -Dm755 /build/overlay-assets/qindafox-profile-launcher "$pkgdir/usr/libexec/qindafox/qindafox-profile-launcher"
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s ../libexec/qindafox/qindafox-profile-launcher "$pkgdir/usr/bin/qindafox"
+  install -Dm644 qfox-src/data/org.qindaqt.QindaFox.desktop "$pkgdir/usr/share/applications/org.qindaqt.QindaFox.desktop"
+  for sz in 16 32 48 64 128 256 512; do
+    install -Dm644 "qfox-src/data/icons/hicolor/${sz}x${sz}/apps/qindafox.png" \
+      "$pkgdir/usr/share/icons/hicolor/${sz}x${sz}/apps/qindafox.png"
+  done
+}

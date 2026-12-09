@@ -1,0 +1,9 @@
+Package: qindaqt-full
+Version: 2026.12.08-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 4
+Depends: qt6-wayland, qindaqt-kwin, qindatk, qindatk-raster, qindaqt-desktop, qindaqt-system-monitor, qindaqt-removable-media, qindalink, qindaoffice, qindaweb, qindaweb-agent, qindafox-bin, qindafirewall, qqterm, qqmpv, qindaarchive, gabbee, dotool, qinda-icons, qinda-seven, qinda-breeze-painted, qinda-breeze-handdrawn, qindaqt-lock-pam, qindaqt-xdg-menu, qindaqt-printing, qindaqt-sddm-pam, qindaqt-fonts-barlow, sddm, network-manager, pipewire, pipewire-pulse, pipewire-alsa, wireplumber, power-profiles-daemon, xdg-desktop-portal, xdg-desktop-portal-kde, xdg-desktop-portal-gtk, fonts-noto-core, fonts-noto-color-emoji, fonts-dejavu-core, fonts-hack, fonts-jetbrains-mono, fonts-wqy-microhei
+Section: x11
+Priority: optional
+Description: Full QindaQt desktop suite metapackage for Ubuntu 26.10

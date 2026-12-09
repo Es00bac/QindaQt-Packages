@@ -1,0 +1,8 @@
+Package: qindaqt-xdg-menu
+Version: 1.0.0-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 20
+Section: x11
+Priority: optional
+Description: XDG application menu for QindaQt KWin service authorization

@@ -1,0 +1,21 @@
+Package: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 643
+Depends: libqt6wlshellintegration6, libc6 (>= 2.33), libegl1, libopengl0, libqt6core6t64 (>= 6.11.2+dfsg~), libqt6dbus6 (>= 6.11.2+dfsg~), libqt6gui6 (>= 6.11.2+dfsg~), libqt6opengl6 (>= 6.11.2+dfsg~), libqt6svg6 (>= 6.11.2~), libqt6waylandclient6 (>= 6.11.2+dfsg~), libqt6waylandcompositor6 (>= 6.6.0), libstdc++6 (>= 12), libwayland-client0 (>= 1.20.0), libwayland-server0 (>= 1.8.0), qt6-base-private-abi (= 6.11.2), qt6-waylandcompositor-private-abi (= 6.11.2)
+Breaks: libqt6waylandeglclienthwintegration6, libqt6waylandeglcompositorhwintegration6
+Replaces: libqt6waylandeglclienthwintegration6, libqt6waylandeglcompositorhwintegration6
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 Wayland platform plugin
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ QtWayland is a Qt 6 module that wraps the functionality of Wayland.
+ .
+ This package contains the QtWayland platform plugin, which allows users
+ to run Qt 6 applications under Wayland, and the qtwaylandscanner
+ binary.

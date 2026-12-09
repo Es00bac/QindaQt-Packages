@@ -1,0 +1,9 @@
+Package: qindaoffice
+Version: 0.1.0+20261121-1
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 279944
+Depends: libc6 (>= 2.44), libgcc-s1 (>= 7), libkf6archive6 (>= 6.0.0), libkf6sonnetcore6 (>= 6.0.0), libpoppler-qt6-3t64 (>= 0.24.5), libqt6core6t64 (>= 6.11.2), libqt6dbus6 (>= 6.8.2), libqt6gui6 (>= 6.11.2), libqt6keychain1 (>= 0.13.2), libqt6network6 (>= 6.7.2), libqt6printsupport6 (>= 6.1.2), libqt6qml6 (>= 6.10.2), libqt6quick6 (>= 6.7.2), libqt6quickcontrols2-6 (>= 6.6.0), libqt6sql6 (>= 6.1.2), libqt6svg6 (>= 6.6.0), libqt6websockets6 (>= 6.6.0), libsqlite3-0 (>= 3.37.0), libstdc++6 (>= 14), qindatk (>= 0.1.0+r27-2), qt6-base-private-abi (= 6.11.2), qt6-declarative-private-abi (= 6.11.2), qt6-websockets-private-abi (= 6.11.2), qindaqt-desktop, qindatk, qindaqt-printing, pipewire, libqt6sql6-sqlite, qml6-module-qtmultimedia, libreoffice
+Section: x11
+Priority: optional
+Description: QindaQt Office: Write, Calc, Show, Note, Mail, Books, Base, Diagram, Plan

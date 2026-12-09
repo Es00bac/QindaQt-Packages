@@ -1,0 +1,9 @@
+3133bbec94f453cbfc5cc276d53148ee  usr/share/qindaweb-agent/README.md
+a95f875fde1a0365587a5f76693ed631  usr/share/qindaweb-agent/clients/claude-code.json
+d63a0bb157839ee77ed964206470c5e2  usr/share/qindaweb-agent/clients/codex.toml
+da9f79f3d0070a5d3681a41ada2c169d  usr/share/qindaweb-agent/clients/opencode-v1.json
+257ecde9b895aa05d71c381aa8712710  usr/share/qindaweb-agent/clients/opencode-v2.json
+1b0a06b3c8a6ae4e9d05e33f483c294a  usr/share/qindaweb-agent/plugins/qindaweb/.claude-plugin/plugin.json
+9a2889ab91c7ecfed9f32ac4c6235160  usr/share/qindaweb-agent/plugins/qindaweb/.codex-plugin/plugin.json
+97f2056533b115da7f2bdb2c6472d740  usr/share/qindaweb-agent/plugins/qindaweb/.mcp.json
+8c2b00181638e232c13fdc329d564b27  usr/share/qindaweb-agent/plugins/qindaweb/skills/qindaweb-browser/SKILL.md

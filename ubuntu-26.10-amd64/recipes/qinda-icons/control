@@ -1,0 +1,9 @@
+Package: qinda-icons
+Version: 1.0.0+20260928-3
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 26376
+Depends: hicolor-icon-theme
+Section: x11
+Priority: optional
+Description: Seven Qinda icon families including Qinda Native

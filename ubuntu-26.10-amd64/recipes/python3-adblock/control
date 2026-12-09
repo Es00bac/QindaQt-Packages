@@ -1,0 +1,9 @@
+Package: python3-adblock
+Version: 0.6.0-1
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 46992
+Depends: libc6 (>= 2.3.4), libgcc-s1 (>= 4.2), python3
+Section: x11
+Priority: optional
+Description: Brave adblock-rust Python bindings for QindaWeb

@@ -1,0 +1,37 @@
+pkgbase=qindaqt-system-config
+pkgname=(qindaqt-lock-pam qindaqt-xdg-menu qindaqt-printing)
+pkgver=1.0.0
+pkgrel=1
+arch=(any)
+url="https://github.com/Es00bac/QindaQt"
+license=(GPL-3.0-or-later)
+
+package_qindaqt-lock-pam() {
+  pkgdesc="PAM authentication policy for the native QindaQt session locker (Arch Linux)"
+  depends=(pam)
+  install -dm755 "$pkgdir/etc/pam.d"
+  cat > "$pkgdir/etc/pam.d/qindaqt-lock" <<PAM
+#%PAM-1.0
+auth        include     system-auth
+-auth       optional    pam_qindaqt_keyring.so
+
+account     include     system-auth
+
+password    required    pam_deny.so
+session     required    pam_permit.so
+-session    optional    pam_qindaqt_keyring.so
+PAM
+  chmod 644 "$pkgdir/etc/pam.d/qindaqt-lock"
+}
+
+package_qindaqt-xdg-menu() {
+  pkgdesc="XDG application menu required by QindaQt KWin service authorization"
+  install -Dm644 /build/overlay-assets/applications.menu "$pkgdir/etc/xdg/menus/applications.menu"
+}
+
+package_qindaqt-printing() {
+  pkgdesc="QindaQt desktop printing defaults, discovery and printer setup"
+  depends=(cups cups-browsed cups-filters gutenprint ipp-usb avahi system-config-printer systemd)
+  install -Dm644 /build/overlay-assets/qindaqt-printing.target "$pkgdir/usr/lib/systemd/system/qindaqt-printing.target"
+  install -Dm644 /build/overlay-assets/50-qindaqt-printing.preset "$pkgdir/usr/lib/systemd/system-preset/50-qindaqt-printing.preset"
+}

@@ -1,0 +1,9 @@
+Package: qindaqt-lock-pam
+Version: 1.0.0-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 16
+Depends: libpam-runtime
+Section: x11
+Priority: optional
+Description: PAM authentication policy for QindaQt session locker (Ubuntu)

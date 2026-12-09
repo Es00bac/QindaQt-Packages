@@ -1,0 +1,41 @@
+pkgname=qindaqt-kwin
+pkgver=6.6.6.1
+pkgrel=9
+pkgdesc="QindaQt compositor: co-installable KWin 6.6 fork"
+arch=(x86_64)
+url="https://github.com/Es00bac/qindaqt-kwin"
+license=(GPL-2.0-or-later)
+install=qindaqt-kwin.install
+depends=(
+  qt6-base qt6-declarative qt6-5compat qt6-svg qt6-tools qt6-wayland
+  kcolorscheme kconfig kcoreaddons kcrash kdbusaddons kdeclarative kglobalaccel
+  kguiaddons ki18n kidletime kio kirigami kitemmodels knotifications kpackage
+  kservice ksvg kwidgetsaddons kwindowsystem kwayland
+  lcms2 libcanberra libdisplay-info libepoxy libglvnd mesa systemd-libs
+  libdrm libx11 libxi libxres libxcvt libxcb libxkbcommon xcb-util-cursor
+  xcb-util-keysyms xcb-util-wm libei libinput libevdev pipewire
+  libqaccessibilityclient-qt6 hwdata polkit xorg-xwayland
+)
+makedepends=(cmake ninja extra-cmake-modules python plasma-wayland-protocols wayland-protocols xorgproto)
+_commit=ac4872d87db39c8203da4924446610d4f9009d31
+build() {
+  rm -rf qindaqt-kwin-${_commit}
+  tar -xzf /build/sources/qindaqt-kwin-ac4872d87.tar.gz
+  cmake -B build -S qindaqt-kwin-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF \
+    -DKWIN_BUILD_KCMS=OFF \
+    -DKWIN_BUILD_RUNNERS=OFF \
+    -DKWIN_BUILD_SCREENLOCKER=ON \
+    -DKWIN_BUILD_GLOBALSHORTCUTS=ON \
+    -DKWIN_NATIVE_SHORTCUTS=ON \
+    -DKWIN_BUILD_ACTIVITIES=OFF \
+    -DQINDAQT_KWIN_BUILD_TESTS=OFF \
+    -DKWIN_BUILD_X11=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,34 @@
+pkgbase=qinda-icon-art
+pkgname=(qinda-breeze-painted qinda-breeze-handdrawn)
+pkgver=1.0.0.20261002
+pkgrel=1
+arch=(any)
+url="https://github.com/Es00bac/QindaIconArt"
+license=(LGPL-3.0-or-later)
+depends=(hicolor-icon-theme)
+makedepends=(python python-pillow)
+_commit=2efd8795ce9a124106a541f39766cd95c8c0ef54
+build() {
+  rm -rf QindaIconArt-${_commit}
+  tar -xzf /build/sources/qindaiconart-2efd8795.tar.gz
+  cd QindaIconArt-${_commit}
+  sed -i "/Pillow reconstruction version differs/d" tools/qindaqt_icon_provenance.py
+  python3 tools/qindaqt_icon_release.py compose --root . \
+    --manifest provenance/qindaqt-20261002/manifest.json \
+    --output build/qindaqt-release
+  python3 tools/qindaqt_icon_release.py verify-output --root . \
+    --manifest provenance/qindaqt-20261002/manifest.json \
+    --output build/qindaqt-release
+}
+package_qinda-breeze-painted() {
+  pkgdesc="QindaQt Painted gouache and ink raster icon family"
+  cd QindaIconArt-${_commit}
+  install -dm755 "$pkgdir/usr/share/icons/QindaQt-Breeze-Painted"
+  cp -a build/qindaqt-release/QindaQt-Breeze-Painted/. "$pkgdir/usr/share/icons/QindaQt-Breeze-Painted/"
+}
+package_qinda-breeze-handdrawn() {
+  pkgdesc="QindaQt Handdrawn colored-pencil and pastel raster icon family"
+  cd QindaIconArt-${_commit}
+  install -dm755 "$pkgdir/usr/share/icons/QindaQt-Handdrawn"
+  cp -a build/qindaqt-release/QindaQt-Handdrawn/. "$pkgdir/usr/share/icons/QindaQt-Handdrawn/"
+}

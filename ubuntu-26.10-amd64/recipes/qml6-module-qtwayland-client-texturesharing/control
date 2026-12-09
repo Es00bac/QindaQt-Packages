@@ -1,0 +1,17 @@
+Package: qml6-module-qtwayland-client-texturesharing
+Source: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 93
+Depends: qml6-module-qtquick, libc6 (>= 2.14), libqt6core6t64 (>= 6.11.2+dfsg~), libqt6gui6 (>= 6.11.2+dfsg~), libqt6opengl6 (>= 6.11.2+dfsg~), libqt6qml6 (>= 6.11.2+dfsg~), libqt6quick6 (>= 6.11.2+dfsg~), libqt6waylandclient6 (>= 6.11.2+dfsg~), libstdc++6 (>= 5), libwayland-client0 (>= 1.20.0), qt6-base-private-abi (= 6.11.2), qt6-declarative-private-abi (= 6.11.2)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 Wayland Shared Texture Provider QML module
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ This module allows Qt Wayland clients to use graphical resources exported
+ by the compositor, without allocating any graphics memory in the client.

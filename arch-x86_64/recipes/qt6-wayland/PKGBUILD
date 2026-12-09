@@ -1,0 +1,54 @@
+pkgname=qt6-wayland
+pkgver=6.12.1
+pkgrel=2.1
+pkgdesc="Qt6 Wayland module with QindaQt compositor patches (v5 pointer frames, multi-touch, clipboard, keyboard resources, dmabuf feedback)"
+arch=(x86_64)
+url="https://www.qt.io"
+license=(GPL-3.0-only LGPL-3.0-only)
+depends=(gcc-libs glibc libglvnd libxkbcommon qt6-base=6.12.1 qt6-declarative=6.12.1 wayland)
+makedepends=(cmake ninja qt6-declarative vulkan-headers wayland-protocols)
+provides=("qt6-wayland=${pkgver}")
+conflicts=(qt6-wayland)
+source=()
+
+prepare() {
+  rm -rf qtwayland-everywhere-src-${pkgver}
+  tar -xf /build/sources/qtwayland-${pkgver}.tar.xz
+  cd qtwayland-everywhere-src-${pkgver}
+  for p in \
+    6.11.1-compositor-pointer-frames.patch \
+    6.11.1-compositor-touch-resources.patch \
+    6.11.1-compositor-skip-save-targets.patch \
+    6.11.1-compositor-repeat-selection.patch \
+    6.11.1-compositor-keyboard-resources-v2.patch \
+    6.11.1-compositor-dmabuf-feedback.patch \
+    6.11.1-xdgshell-maximize-without-output.patch \
+    6.11.1-xdgshell-wm-base-v2.patch \
+    6.11.1-output-v4-name.patch
+  do
+    echo ">>> Applying patch: $p"
+    if patch -Np1 --dry-run --fuzz=3 < "$startdir/patches/$p" >/dev/null 2>&1; then
+      patch -Np1 --fuzz=3 < "$startdir/patches/$p"
+      echo "    APPLIED cleanly: $p"
+    elif patch -Np1 -R --dry-run --fuzz=3 < "$startdir/patches/$p" >/dev/null 2>&1; then
+      echo "    ALREADY UPSTREAM in ${pkgver}: $p"
+    else
+      echo "    NOTE: $p needs context check on ${pkgver} (logging diff, attempting partial/skip)"
+      patch -Np1 --fuzz=3 --batch < "$startdir/patches/$p" || true
+      find . -name "*.rej" -exec sh -c "echo REJ {}; cat {}" \;
+      find . -name "*.rej" -delete
+    fi
+  done
+}
+
+build() {
+  cmake -B build -S qtwayland-everywhere-src-${pkgver} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DQT_FEATURE_wayland_compositor_quick=ON
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

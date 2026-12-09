@@ -1,0 +1,26 @@
+pkgname=qindaqt-removable-media
+pkgver=0.1.0.20261115
+pkgrel=2
+pkgdesc="QindaQt graphical removable-media prompts, mounting and safe removal"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaQt"
+license=(GPL-3.0-or-later)
+depends=(qindaqt-desktop qt6-base qt6-declarative udisks2 dosfstools exfatprogs e2fsprogs)
+_commit=93ed2f375e30e1f6ba6df89fe90381b0f557ea1d
+build() {
+  rm -rf QindaQt-${_commit}
+  tar -xzf /build/sources/qindaqt-93ed2f375.tar.gz
+  cmake -B build -S QindaQt-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    -DKDE_INSTALL_LIBEXECDIR=lib \
+    -DQINDAQT_BUILD_KWIN_PLUGIN=OFF -DQINDAQT_BUILD_SHELL=OFF -DQINDAQT_BUILD_PRODUCTION_SHELL=OFF \
+    -DQINDAQT_BUILD_VIEWER=OFF -DQINDAQT_BUILD_SYSTEM_MONITOR=OFF \
+    -DQINDAQT_BUILD_QINDALUTRIS=OFF -DQINDAQT_BUILD_OBS_BRIDGE=OFF \
+    -DQINDAQT_BUILD_REMOVABLE_MEDIA=ON -DQINDAQT_ENABLE_STRICT_WARNINGS=OFF
+  cmake --build build --target qindaqt-removable-media
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build --component RemovableMedia
+  install -Dm644 /build/overlay-assets/qindaqt-removable-media.desktop \
+    "$pkgdir/etc/xdg/autostart/qindaqt-removable-media.desktop"
+}

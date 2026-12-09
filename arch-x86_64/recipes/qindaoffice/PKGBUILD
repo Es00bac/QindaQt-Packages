@@ -1,0 +1,42 @@
+pkgname=qindaoffice
+pkgver=0.1.0.20261121
+pkgrel=1
+pkgdesc="QindaQt Office: Write, Calc, Show, Note, Mail, Books, Base, Diagram, Plan"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaOffice"
+license=(GPL-3.0-or-later Apache-2.0 MIT)
+depends=(
+  qindaqt-desktop qindatk qindaqt-printing
+  qt6-base qt6-declarative qt6-svg qt6-websockets qt6-multimedia
+  pipewire karchive sonnet qtkeychain-qt6 sqlite poppler-qt6 libreoffice-fresh
+)
+_commit=e9508ac308458b357e48a5ce1e5d031205654319
+_qxlsx=4e82d6c0726dcc39020cc5491d0de77f787c18ef
+prepare() {
+  if [ ! -d QindaOffice-${_commit} ]; then
+    rm -rf QXlsx-${_qxlsx}
+    tar -xzf /build/sources/qindaoffice-e9508ac30.tar.gz
+    tar -xzf /build/sources/qxlsx-4e82d6c07.tar.gz
+    rmdir QindaOffice-${_commit}/third_party/QXlsx 2>/dev/null || rm -rf QindaOffice-${_commit}/third_party/QXlsx
+    mv QXlsx-${_qxlsx} QindaOffice-${_commit}/third_party/QXlsx
+  fi
+  # Qt 6.12 disambiguation for braced-init QList::append({...})
+  sed -i "s|changes\.append({cache, {}, {}})|changes.append(SelectorChange{cache, {}, {}})|g" QindaOffice-${_commit}/libs/calc_engine/src/selector_author.cpp
+  sed -i "s|changes\.append({changed, {}, {}})|changes.append(SelectorChange{changed, {}, {}})|g; s|out->append({changed, {}, {}})|out->append(SelectorChange{changed, {}, {}})|g" QindaOffice-${_commit}/libs/calc_engine/src/selector_sync.cpp
+  sed -i "s|request\.messages\.append({|request.messages.append(decltype(request.messages)::value_type{|g; s|m_history\.append({|m_history.append(decltype(m_history)::value_type{|g; s|chat\.messages\.append({|chat.messages.append(decltype(chat.messages)::value_type{|g; s|out\.messages\.append({|out.messages.append(decltype(out.messages)::value_type{|g" \
+    QindaOffice-${_commit}/libs/office_ai/src/*.cpp \
+    QindaOffice-${_commit}/apps/qindashow/src/show_ai.cpp
+}
+build() {
+  if [ ! -f build/build.ninja ]; then
+    cmake -B build -S QindaOffice-${_commit} -G Ninja \
+      -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+      -DBUILD_TESTING=OFF -DQQO_WITH_CHARTS=ON
+  fi
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 QindaOffice-${_commit}/third_party/QXlsx/LICENSE \
+    "$pkgdir/usr/share/licenses/QindaOffice/QXlsx/LICENSE"
+}

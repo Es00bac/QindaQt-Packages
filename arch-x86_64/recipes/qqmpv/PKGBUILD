@@ -1,0 +1,19 @@
+pkgname=qqmpv
+pkgver=0.1.0.20260920
+pkgrel=1
+pkgdesc="QindaMPV media player with QindaTK UI and QindaQt global menus"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaMPV"
+license=(GPL-3.0-or-later)
+depends=(qindaqt-desktop qindatk qt6-base qt6-declarative mpv)
+_commit=26552d25069cc88ecc604223678000076a84aa3e
+build() {
+  rm -rf QindaMPV-${_commit}
+  tar -xzf /build/sources/qindampv-26552d25.tar.gz
+  cmake -B build -S QindaMPV-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

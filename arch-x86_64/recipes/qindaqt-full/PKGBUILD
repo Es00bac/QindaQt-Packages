@@ -1,0 +1,40 @@
+pkgbase=qindaqt-full
+pkgname=(qindaqt-sddm-pam qindaqt-full)
+pkgver=2026.12.08
+pkgrel=1
+arch=(any)
+url="https://github.com/Es00bac/QindaQt"
+license=(GPL-3.0-or-later)
+
+package_qindaqt-sddm-pam() {
+  pkgdesc="SDDM PAM integration helper for pam_qindaqt_keyring"
+  depends=(sddm qindaqt-desktop)
+  install -dm755 "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/qindaqt-configure-sddm-pam" <<SCRIPT
+#!/bin/sh
+set -eu
+for f in /etc/pam.d/sddm /etc/pam.d/sddm-autologin; do
+  [ -f "\$f" ] || continue
+  if ! grep -q "pam_qindaqt_keyring.so" "\$f"; then
+    cp -n "\$f" "\${f}.qindaqt-bak"
+    printf "\n# Added by qindaqt-configure-sddm-pam\n-auth       optional    pam_qindaqt_keyring.so\n-session    optional    pam_qindaqt_keyring.so\n" >> "\$f"
+    echo "Updated \$f for QindaQt keyring auto-unlock."
+  fi
+done
+SCRIPT
+  chmod 0755 "$pkgdir/usr/bin/qindaqt-configure-sddm-pam"
+}
+
+package_qindaqt-full() {
+  pkgdesc="Full QindaQt desktop suite: Desktop, KWin fork, QindaTK, QindaOffice, QindaWeb, QindaFirewall, QQ_Term, QindaMPV, QindaArchive, QindaLink, Gabbee, themes & services"
+  depends=(
+    qt6-wayland qindaqt-kwin qindatk qindatk-raster qindaqt-desktop
+    qindaqt-system-monitor qindaqt-removable-media qindalink
+    qindaoffice qindaweb qindaweb-agent qindafox-bin qindafirewall qqterm qqmpv qindaarchive
+    gabbee dotool qinda-icons qinda-seven qinda-breeze-painted qinda-breeze-handdrawn
+    qindaqt-lock-pam qindaqt-xdg-menu qindaqt-printing qindaqt-sddm-pam qindaqt-fonts-barlow
+    sddm networkmanager pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber power-profiles-daemon
+    xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk
+    noto-fonts noto-fonts-emoji ttf-dejavu ttf-fira-sans ttf-hack ttf-jetbrains-mono wqy-microhei
+  )
+}

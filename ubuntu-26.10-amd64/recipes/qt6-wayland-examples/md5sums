@@ -1,0 +1,17 @@
+1b1f0e019b7ee59246ca1a62171e215d  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/custom-extension/custom-extension-compositor
+497290ebafd9e7952a4749df52af21ce  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/custom-extension/custom-extension-cpp-client
+2b191c1c6ce11adef3d32c5680350c07  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/custom-extension/custom-extension-qml-client
+5adf6d6f5196ad80814c626476f23bf9  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/custom-shell/custom-shell-compositor
+95a5df80b94515676342815793de8455  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/custom-shell/libexampleshellplugin.so
+6a03de7f2fc20035d2dd1e6957741974  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/fancy-compositor/fancy-compositor
+578d8ea54a0edff6171f2ca6f3f1329f  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/ivi-compositor/ivi-compositor
+340382f89b479b9c0d3d9e1a8445d6e5  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/minimal-cpp/minimal-cpp
+3684c32022ba447e73ad9958f55f45cd  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/minimal-qml/minimal-qml
+55ba0d7736cf14baa884bd5698860a3f  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/multi-output/multi-output
+d77b53f8b373c7e2dcc952cf9a06d0e6  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/multi-screen/multi-screen
+e0feb278cc5787d0003fd58deddf34b4  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/overview-compositor/overview-compositor
+b93ea303da4bb81d4809636f20286daf  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/qtshell/qtshell
+a957720aa6eab97f5b59ea585385b70f  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/server-side-decoration/server-side-decoration
+a1f54a08b1e03900610dea7f0371949a  usr/lib/x86_64-linux-gnu/qt6/examples/wayland/spanning-screens/spanning-screens
+8fd688de69cbc8fe47d9fd0b186b5eba  usr/share/doc/qt6-wayland-examples/changelog.Debian.gz
+1231de5c969702d6760ef1a6a642d5c5  usr/share/doc/qt6-wayland-examples/copyright

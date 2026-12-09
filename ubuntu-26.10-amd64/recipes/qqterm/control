@@ -1,0 +1,9 @@
+Package: qqterm
+Version: 0.4.0-1
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 1416
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libkf6windowsystem6 (>= 6.0.0), libqt6core6t64 (>= 6.11.2), libqt6dbus6 (>= 6.8.2), libqt6gui6 (>= 6.11.2), libqt6network6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libqt6quicktemplates2-6 (>= 6.6.0), libstdc++6 (>= 5), qindatk (>= 0.1.0+r27-2), qt6-base-private-abi (= 6.11.2), qt6-declarative-private-abi (= 6.11.2), qindaqt-desktop, qindatk, fonts-wqy-microhei
+Section: x11
+Priority: optional
+Description: QQ_Term - QindaTK terminal for the QindaQt desktop

@@ -1,0 +1,14 @@
+pkgname=qindaqt-fonts-barlow
+pkgver=1.408
+pkgrel=1
+pkgdesc="Barlow signage font family required by QindaQt desktop"
+arch=(any)
+url="https://github.com/jpt/barlow"
+license=(OFL-1.1)
+provides=(ttf-barlow)
+package() {
+  tar -xzf /build/sources/barlow-1.408.tar.gz -C "$srcdir"
+  install -dm755 "$pkgdir/usr/share/fonts/barlow"
+  install -m644 "$srcdir/barlow-1.408/fonts/ttf/"*.ttf "$pkgdir/usr/share/fonts/barlow/"
+  install -Dm644 "$srcdir/barlow-1.408/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt" 2>/dev/null || true
+}

@@ -1,0 +1,9 @@
+Package: qinda-breeze-handdrawn
+Version: 1.0.0+20261002-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 154212
+Depends: hicolor-icon-theme
+Section: x11
+Priority: optional
+Description: QindaQt Handdrawn colored-pencil and pastel raster icon family

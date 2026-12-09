@@ -1,0 +1,37 @@
+pkgname=qindatk
+pkgver=0.1.0.r27
+pkgrel=2
+pkgdesc="Qt6/QML toolkit for dense desktop UIs: flex, grid, docking, theming and QindaQt integration"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaTK"
+license=(LGPL-3.0-or-later ISC MIT)
+options=(staticlibs !lto)
+depends=(python sqlite libvterm qt6-base qt6-declarative qt6-svg qt6-quick3d lcms2 alsa-lib libcups ffmpeg poppler-qt6)
+optdepends=("qindaqt-desktop: live QindaQt session theme preview integration")
+makedepends=(cmake ninja pkgconf qt6-shadertools qindaqt-desktop)
+_commit=c0a09495d7984218dbc08aadcab10664dda15ecb
+build() {
+  rm -rf QindaTK-${_commit}
+  tar -xzf /build/sources/qindatk-c0a09495d.tar.gz
+  sed -i "s/spec\.columns\.append({field\.id, field\.id, {}})/spec.columns.append(Column{field.id, field.id, {}})/g" QindaTK-${_commit}/src/core/local_report_spec.cpp
+  cmake -B build -S QindaTK-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF \
+    -DQINDATK_BUILD_EXAMPLES=OFF \
+    -DQINDATK_BUILD_TOOLS=ON \
+    -DQINDATK_QML_INSTALL_DIR=/usr/lib/qt6/qml \
+    -DQINDATK_ENABLE_DBUS=ON \
+    -DQINDATK_ENABLE_ALSA=ON \
+    -DQINDATK_ENABLE_FFMPEG=ON \
+    -DQINDATK_ENABLE_POPPLER_QT6=ON \
+    -DQINDATK_ENABLE_QUICK3D=ON \
+    -DQINDATK_ENABLE_SHADER_TOOLS=ON \
+    -DQINDATK_ENABLE_WIDGETS=ON \
+    -DQINDATK_ENABLE_NATIVE_PRINT=ON \
+    -DQINDATK_PREVIEW_QINDAQT=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

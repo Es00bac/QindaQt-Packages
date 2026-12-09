@@ -1,0 +1,11 @@
+f7499293b211f674e52e6d2a2fdca777  usr/bin/qindafirewall
+1d11516fcf2b795a3cb023df97247b27  usr/bin/qindafirewall-monitor
+94b068f24efb6412d9631bc0a796155f  usr/lib/systemd/system/qindafirewall-expire.service
+e2eecb7a6858563723c31c0cdb88ce28  usr/lib/systemd/system/qindafirewall-expire.timer
+a76d8cd242923f9102efb8437c0e2be0  usr/lib/systemd/system/qindafirewall.service
+9dad74cc1f5cc384f186f4b2970056b5  usr/lib/systemd/user/qindafirewall-monitor.service
+afcd0ac4eb2e33cfcd7ce0bbcd37936a  usr/libexec/qindafirewall-helper
+b14b7b466dbb9d782476aa0ab2877b57  usr/share/applications/org.qindaqt.Firewall.desktop
+e05a54042a393c86a0de91c32ea2961d  usr/share/icons/hicolor/scalable/apps/org.qindaqt.Firewall.svg
+00802463b24580d337b36bbbca9f12dc  usr/share/polkit-1/actions/org.qindaqt.firewall.policy
+7fb96c87bdcc07e31b74350eb2932683  usr/share/polkit-1/rules.d/50-qindafirewall.rules

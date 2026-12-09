@@ -1,0 +1,165 @@
+=== FEDORA 45 (x86_64) CLEAN-CHROOT OFFLINE INSTALL VERIFICATION ===
+Wed Dec  9 04:35:12 UTC 2026
+
+--- Installed QindaQt packages ---
+dotool-1.6-1.fc45.x86_64
+gabbee-0.1.0.20261120-1.fc45.noarch
+noise-suppression-for-voice-1.10-1.fc45.x86_64
+python3-adblock-0.6.0-1.fc45.x86_64
+qinda-breeze-handdrawn-1.0.0.20261002-1.fc45.noarch
+qinda-breeze-painted-1.0.0.20261002-1.fc45.noarch
+qinda-icons-1.0.0.20260928-3.fc45.noarch
+qinda-seven-1.0.0.20260928-3.fc45.noarch
+qindaarchive-0.1.2-1.fc45.x86_64
+qindafirewall-0.1.0.20261031-4.fc45.x86_64
+qindafox-bin-155.0.1-2.fc45.x86_64
+qindalink-0.1.0.20261116-1.fc45.x86_64
+qindaoffice-0.1.0.20261121-1.fc45.x86_64
+qindaqt-desktop-0.1.0.20261206-67.fc45.x86_64
+qindaqt-fonts-barlow-1.408-1.fc45.noarch
+qindaqt-full-2026.12.08-1.fc45.noarch
+qindaqt-kwin-6.6.6.1-9.fc45.x86_64
+qindaqt-lock-pam-1.0.0-1.fc45.noarch
+qindaqt-printing-1.0.0-1.fc45.noarch
+qindaqt-removable-media-0.1.0.20261115-2.fc45.x86_64
+qindaqt-sddm-pam-2026.12.08-1.fc45.noarch
+qindaqt-system-monitor-0.1.0.20261116-2.fc45.x86_64
+qindaqt-xdg-menu-1.0.0-1.fc45.noarch
+qindatk-0.1.0.r27-2.fc45.x86_64
+qindatk-raster-0.1.0.r27-1.fc45.x86_64
+qindaweb-0.4.0.alpha1-8.fc45.x86_64
+qindaweb-agent-0.4.0.alpha1-8.fc45.noarch
+qqmpv-0.1.0.20260920-1.fc45.x86_64
+qqterm-0.4.0-1.fc45.x86_64
+qt6-qtwayland-6.11.2-2.qinda1.fc45.x86_64
+
+--- Shared-library ldd verification ---
+OK   /usr/bin/qindaarchive
+OK   /usr/bin/qindabase
+OK   /usr/bin/qindabooks
+OK   /usr/bin/qindacalc
+OK   /usr/bin/qindadiagram
+OK   /usr/bin/qindafirewall
+OK   /usr/bin/qindafirewall-monitor
+OK   /usr/bin/qindalutris
+OK   /usr/bin/qindamail
+OK   /usr/bin/qindanote
+OK   /usr/bin/qindaoffice
+OK   /usr/bin/qindaplan
+OK   /usr/bin/qindaqt-agent-usage-report
+OK   /usr/bin/qindaqt-audio-service
+OK   /usr/bin/qindaqt-bluetooth-radio-helper
+OK   /usr/bin/qindaqt-bluetooth-service
+OK   /usr/bin/qindaqt-calendar
+OK   /usr/bin/qindaqt-clipboard-host
+OK   /usr/bin/qindaqt-desktop-controls
+OK   /usr/bin/qindaqt-display-service
+OK   /usr/bin/qindaqt-editor
+OK   /usr/bin/qindaqt-file-manager
+OK   /usr/bin/qindaqt-keyring
+OK   /usr/bin/qindaqt-keyring-import
+OK   /usr/bin/qindaqt-keyring-prompt
+OK   /usr/bin/qindaqt-keyringctl
+OK   /usr/bin/qindaqt-kwin
+OK   /usr/bin/qindaqt-link
+OK   /usr/bin/qindaqt-link-mirror
+OK   /usr/bin/qindaqt-link-service
+OK   /usr/bin/qindaqt-lock
+OK   /usr/bin/qindaqt-network-secret-agent
+OK   /usr/bin/qindaqt-network-service
+OK   /usr/bin/qindaqt-night-light-service
+OK   /usr/bin/qindaqt-notification-host
+OK   /usr/bin/qindaqt-obs-login
+OK   /usr/bin/qindaqt-osk
+OK   /usr/bin/qindaqt-power-service
+OK   /usr/bin/qindaqt-removable-media
+OK   /usr/bin/qindaqt-screensaver
+OK   /usr/bin/qindaqt-screenshot
+OK   /usr/bin/qindaqt-session
+OK   /usr/bin/qindaqt-settings
+OK   /usr/bin/qindaqt-settings-service
+OK   /usr/bin/qindaqt-shell
+OK   /usr/bin/qindaqt-shell-preview
+OK   /usr/bin/qindaqt-system-monitor
+OK   /usr/bin/qindaqt-viewer
+OK   /usr/bin/qindaqt-voice
+OK   /usr/bin/qindaqt-welcome
+OK   /usr/bin/qindaqt-window-placement-example
+OK   /usr/bin/qindaqt-wm
+OK   /usr/bin/qindaqt-xembed-tray-proxy
+OK   /usr/bin/qindashow
+OK   /usr/bin/qindaweb
+OK   /usr/bin/qindawrite
+OK   /usr/bin/qqmpv
+OK   /usr/bin/qqterm
+OK   /usr/bin/qtk-preview
+OK   /usr/libexec/qindafirewall-helper
+OK   /usr/libexec/qindaqt-keyring-launch
+OK   /usr/libexec/qindaqt-keyring-pam-helper
+OK   /usr/libexec/qindaqt-lock-pam
+OK   /usr/libexec/qindaqt-polkit-agent
+OK   /usr/libexec/qindaqt-portal-capture
+OK   /usr/libexec/qindaqt-portal-capture-backend
+OK   /usr/libexec/qindaqt-portal-chooser
+OK   /usr/libexec/qindaqt-portal-consent
+OK   /usr/libexec/qindaqt-portal-misc
+OK   /usr/libexec/qindaqt-portal-shortcuts
+OK   /usr/libexec/qindaqt-sddm-config-helper
+OK   /usr/libexec/qindaqt-uri-relay
+OK   /usr/libexec/qindafox/qindafox-launcher
+OK   /usr/libexec/qindaqt-kwin/killer-helper
+OK   /usr/libexec/qindaqt-kwin/terminate-process
+OK   /usr/libexec/qindatk/qindatk-plugin-host
+OK   /usr/libexec/xdg-desktop-portal-qindaqt
+OK   /usr/lib64/security/pam_qindaqt_keyring.so
+OK   /usr/lib64/libqindatk.so
+OK   /usr/lib64/qt6/qml/QindaQt/Tokens/libqindaqt_tokens_qml.so
+OK   /usr/lib64/qt6/qml/QindaQt/AppShell/libqindaqt_app_shell.so
+Total missing libs flag: 0
+
+--- Key runtime files ---
+-rw-r--r-- 1 root root 176 Dec  9 00:58 /usr/share/wayland-sessions/qindaqt.desktop
+-rw-r--r-- 1 root root 252 Dec  8 23:55 /etc/pam.d/qindaqt-lock
+-rw-r--r-- 1 root root 298 Dec  8 23:55 /etc/xdg/menus/applications.menu
+-rw-r--r-- 1 root root 70 Dec  9 01:54 /etc/ld.so.conf.d/qindaqt.conf
+-rwxr-xr-x 1 root root 5520 Sep 12 00:00 /opt/qindafox/firefox
+-rw-r--r-- 1 root root 14046 Nov 23 09:19 /usr/share/qindaweb/bridge/Bridge.sys.mjs
+-rw-r--r-- 1 root root 562 Dec  9 04:24 /usr/share/dbus-1/services/org.qindaqt.Voice1.service
+-rw-r--r-- 1 root root 425 Dec  8 23:55 /usr/lib/systemd/system/qindaqt-printing.target
+
+--- Headless smoke checks ---
+python3 adblock OK: /usr/lib64/python3.15/site-packages/adblock/__init__.py
+python3 gabbee OK: /usr/lib/python3.15/site-packages/gabbee/__init__.py
+timeout: failed to run command '/usr/bin/qindaqt-kwin': Operation not permitted
+qindaweb 0.4.0
+0.4.0
+[x] libarchive — libarchive 3.8.9 zlib/1.3.1.zlib-ng liblzma/5.8.3 bz2lib/1.0.8 liblz4/1.10.0 libzstd/1.5.7 openssl/4.0.2 libb2/bundled libacl/2.4.0
+      Cannot decrypt 7z or RAR; creates 7z without encryption.
+[x] 7-Zip — 26.06
+      /usr/sbin/7z
+      This 7-Zip has no RAR codec: RAR archives can be listed but not extracted.
+[ ] RAR (unrar / rar)
+      Install app-arch/unrar
+      Creating and modifying RAR archives needs the proprietary "rar" program (app-arch/rar); only reading is available.
+[ ] The Unarchiver (unar / lsar)
+      Install app-arch/unar
+[ ] unace
+      Install app-arch/unace
+[ ] Zoo
+      Install app-arch/zoo
+[ ] cabextract
+      Install app-arch/cabextract
+[ ] gcab
+      Install dev-util/gcab
+[ ] LHa (lha)
+      Install app-arch/lha
+[ ] ARJ (arj)
+      Install app-arch/arj
+[ ] ZPAQ (zpaq)
+      Install app-arch/zpaq
+[ ] innoextract (Inno Setup)
+      Install app-arch/innoextract
+[ ] unshield (InstallShield)
+      Install app-arch/unshield
+[ ] SquashFS (squashfs-tools)
+      Install sys-fs/squashfs-tools

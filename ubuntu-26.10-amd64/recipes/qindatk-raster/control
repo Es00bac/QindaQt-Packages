@@ -1,0 +1,9 @@
+Package: qindatk-raster
+Version: 0.1.0-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 44
+Depends: qindatk
+Section: x11
+Priority: optional
+Description: Native raster viewport and stylus input for QindaTK

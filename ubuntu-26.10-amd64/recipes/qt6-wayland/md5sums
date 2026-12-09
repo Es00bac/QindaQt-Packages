@@ -1,0 +1,14 @@
+2cc5292ba0184602051aa066db13186d  usr/lib/x86_64-linux-gnu/libQt6WaylandEglCompositorHwIntegration.so.6.11.2
+bd7436b33596e96eb2d5eddedd77be7c  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-decoration-client/libadwaita.so
+7bfd16bf6696b7f571bc098351b6dce1  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-dmabuf-server-buffer.so
+3e4a25188f1d11afcb38a2c41fe32f4f  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-drm-egl-server-buffer.so
+09426d815f151487bcaa46b28416b539  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-linux-dmabuf-unstable-v1.so
+5e5104e326d50fed2917548c6124510b  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-shm-emulation-server.so
+7314578573492542707647d9a6466384  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-vulkan-server.so
+916d5d53d65f50df032988fa13e4ecf2  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-wayland-egl.so
+ee3d79fee46ef0f3df460a9dd2161033  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-graphics-integration-server/libqt-wayland-compositor-wayland-eglstream-controller.so
+c32848385d48b92fc91d149751cc99d1  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-shell-integration/libivi-shell.so
+b75b06167532d4bef2797d007a85f608  usr/lib/x86_64-linux-gnu/qt6/plugins/wayland-shell-integration/libqt-shell.so
+3807e9c674528a66987f93704a36ed06  usr/share/doc/qt6-wayland/changelog.Debian.gz
+1231de5c969702d6760ef1a6a642d5c5  usr/share/doc/qt6-wayland/copyright
+d82e2df38112bacd40eeb7d179fbe877  usr/share/lintian/overrides/qt6-wayland

@@ -1,0 +1,19 @@
+pkgname=qinda-seven
+pkgver=1.0.0.20260928
+pkgrel=3
+pkgdesc="Seven QindaQt themes with paired decorations and KDE color schemes"
+arch=(any)
+url="https://github.com/Es00bac/QindaThemes"
+license=(custom)
+depends=(qindaqt-desktop qinda-icons)
+_commit=7387de435541c29db07a455fb045ab1c8946a953
+build() {
+  rm -rf QindaThemes-${_commit}
+  tar -xzf /build/sources/qindathemes-seven-7387de43.tar.gz
+  cmake -B build -S QindaThemes-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DQINDA_THEMES_INSTALL_APPEARANCES=ON -DQINDA_THEMES_INSTALL_ICONS=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

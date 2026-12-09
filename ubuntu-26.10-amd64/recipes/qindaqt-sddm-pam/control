@@ -1,0 +1,9 @@
+Package: qindaqt-sddm-pam
+Version: 1.0.0-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 16
+Depends: sddm, qindaqt-desktop
+Section: x11
+Priority: optional
+Description: SDDM PAM integration helper for pam_qindaqt_keyring

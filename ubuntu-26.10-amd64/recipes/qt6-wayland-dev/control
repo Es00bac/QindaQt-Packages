@@ -1,0 +1,19 @@
+Package: qt6-wayland-dev
+Source: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 1469
+Depends: libqt6waylandcompositor6 (= 6.11.2-1+qinda11), libqt6waylandcompositoriviapplication6 (= 6.11.2-1+qinda11), libqt6waylandcompositorpresentationtime6 (= 6.11.2-1+qinda11), libqt6waylandcompositorwlshell6 (= 6.11.2-1+qinda11), libqt6waylandcompositorxdgshell6 (= 6.11.2-1+qinda11), libwayland-dev, qml6-module-qtwayland-client-texturesharing (= 6.11.2-1+qinda11), qml6-module-qtwayland-compositor (= 6.11.2-1+qinda11)
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 Wayland - development files
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ QtWayland is a Qt 6 module that wraps the functionality of Wayland.
+ .
+ This package contains the development files for QtWayland client
+ and compositor libraries.

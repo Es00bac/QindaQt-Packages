@@ -1,0 +1,9 @@
+Package: noise-suppression-for-voice
+Version: 1.10-1
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 5552
+Depends: libatomic1 (>= 4.8), libc6 (>= 2.32), libgcc-s1 (>= 3.0), libstdc++6 (>= 5)
+Section: x11
+Priority: optional
+Description: RNNoise real-time noise suppression LADSPA plugin for QindaQt

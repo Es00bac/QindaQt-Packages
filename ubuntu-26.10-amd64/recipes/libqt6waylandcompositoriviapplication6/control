@@ -1,0 +1,18 @@
+Package: libqt6waylandcompositoriviapplication6
+Source: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 69
+Depends: libc6 (>= 2.14), libqt6core6t64 (>= 6.11.2+dfsg~), libqt6qml6 (>= 6.11.2+dfsg~), libqt6waylandcompositor6 (>= 6.6.0), libstdc++6 (>= 5)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 Wayland Compositor Ivi Application library
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ QtWayland is a Qt 6 module that wraps the functionality of Wayland.
+ .
+ This package contains the Qt 6 Wayland Compositor Ivi Application library.

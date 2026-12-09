@@ -1,0 +1,9 @@
+Package: dotool
+Version: 1.5-1
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 2868
+Depends: libc6 (>= 2.34), libxkbcommon0 (>= 1.0.0)
+Section: x11
+Priority: optional
+Description: Simulate input via uinput (used by Gabbee dictation)

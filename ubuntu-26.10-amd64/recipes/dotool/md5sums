@@ -1,0 +1,4 @@
+6d37f501bd0f7d710791b927fd69b0bd  usr/bin/dotool
+215f5d03c04f2fff0f182adca190409f  usr/bin/dotoolc
+f3a4b54a31d4486e38c707dced9148c5  usr/bin/dotoold
+ab18c6558df3cc86ae29c81efd26df42  usr/lib/udev/rules.d/80-dotool.rules

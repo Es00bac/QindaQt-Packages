@@ -1,0 +1,9 @@
+Package: qindaweb-agent
+Version: 0.1.1-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 80
+Depends: qindatk, qindaweb
+Section: x11
+Priority: optional
+Description: Native QindaWeb browser controls for agent clients

@@ -1,0 +1,9 @@
+Package: qinda-seven
+Version: 1.0.0+20260928-3
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 112
+Depends: qindaqt-desktop, qinda-icons
+Section: x11
+Priority: optional
+Description: Seven QindaQt themes with paired decorations and KDE color schemes

@@ -1,0 +1,9 @@
+Package: qindaqt-fonts-barlow
+Version: 1.408-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 5868
+Depends: fontconfig
+Section: x11
+Priority: optional
+Description: Barlow signage font family for QindaQt desktop

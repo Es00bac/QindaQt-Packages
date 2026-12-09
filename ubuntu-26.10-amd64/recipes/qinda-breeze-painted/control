@@ -1,0 +1,9 @@
+Package: qinda-breeze-painted
+Version: 1.0.0+20261002-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 142448
+Depends: hicolor-icon-theme
+Section: x11
+Priority: optional
+Description: QindaQt Painted gouache and ink raster icon family

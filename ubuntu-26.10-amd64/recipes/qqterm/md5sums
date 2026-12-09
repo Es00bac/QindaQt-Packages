@@ -1,0 +1,45 @@
+80a60874460616a06231c2bb1c917a79  usr/bin/qqterm
+86bf064066ba82f4987feb22a1d07cad  usr/share/applications/org.qindaqt.QQTerm.desktop
+60ac438876bf9ddb0696fa62a6d670b5  usr/share/icons/hicolor/scalable/apps/qqterm.svg
+591cc42108f887a1ee69404e3653125c  usr/share/qqterm/color-schemes/Amber CRT.colorscheme
+eded1445492a5d81a7ca3338938e3f06  usr/share/qqterm/color-schemes/Ayu Dark.colorscheme
+bc761a4d1c8c8478727394610cbe7343  usr/share/qqterm/color-schemes/Ayu Mirage.colorscheme
+8fa42a4072b6e303ea583a2dd438f79b  usr/share/qqterm/color-schemes/Breeze Dark.colorscheme
+e52493be5a1e280e0ac2b9bc6640aef6  usr/share/qqterm/color-schemes/Breeze Light.colorscheme
+66e8e2c250ef32bc360d1c926c21a405  usr/share/qqterm/color-schemes/Catppuccin Frappe.colorscheme
+1803694301a92e5a9bfe499ac7463cb5  usr/share/qqterm/color-schemes/Catppuccin Latte.colorscheme
+bb14727ea46479918a6496455a3c28d8  usr/share/qqterm/color-schemes/Catppuccin Macchiato.colorscheme
+bbd225f7818a4dd673c4531ac7f8155d  usr/share/qqterm/color-schemes/Catppuccin Mocha.colorscheme
+7508ef345fa089a11561d977080cf8e3  usr/share/qqterm/color-schemes/Cyber Neon.colorscheme
+561687b6963c34460a6f38ac7fb2f111  usr/share/qqterm/color-schemes/Dracula.colorscheme
+17b8694b96cb9d325cbc914670254a18  usr/share/qqterm/color-schemes/Everforest Dark.colorscheme
+467baa0fbcebf2aad077be8aece7b4c6  usr/share/qqterm/color-schemes/Green Phosphor.colorscheme
+dbb23c3d20a22a823154896406f49efe  usr/share/qqterm/color-schemes/Gruvbox Dark.colorscheme
+f3be86df60e55688f2223e2770c33601  usr/share/qqterm/color-schemes/Gruvbox Light.colorscheme
+4fbf8c00a150dc91443dd62f4f525f5f  usr/share/qqterm/color-schemes/High Contrast Dark.colorscheme
+62b7806fd30e291a4526f165806ba0a7  usr/share/qqterm/color-schemes/High Contrast Light.colorscheme
+63df62a13f6c6fd1900b0e2effa99dcb  usr/share/qqterm/color-schemes/Kanagawa.colorscheme
+403cc19ffe9ade833d1486150d71e33f  usr/share/qqterm/color-schemes/Linux.colorscheme
+1688e0d1d4ca67793f3c88517d11f6f4  usr/share/qqterm/color-schemes/Monokai Soda.colorscheme
+02b5b66bddb4756ab52a12b6736f40d6  usr/share/qqterm/color-schemes/Monokai.colorscheme
+2827a24e82284e70092912805aa9e98b  usr/share/qqterm/color-schemes/Nord Light.colorscheme
+1e36faee1b8a7a02c24434fbdaf27235  usr/share/qqterm/color-schemes/Nord.colorscheme
+781d32719fedc0c1488ca83a4faf22c0  usr/share/qqterm/color-schemes/One Dark.colorscheme
+d5299a3f75e8f0c42d2f2312e7b43390  usr/share/qqterm/color-schemes/One Light.colorscheme
+fc9c32d8f73795b4bd59f03886135559  usr/share/qqterm/color-schemes/PaperColor Dark.colorscheme
+b96ecbee52b58b0309d4c6ba1e979a98  usr/share/qqterm/color-schemes/PaperColor Light.colorscheme
+59f3aab80c8aa8355d037bb91bfb10ed  usr/share/qqterm/color-schemes/QQ Dark.colorscheme
+6cbcb1bdcdbad706465a8189aa7a9ae3  usr/share/qqterm/color-schemes/QQ Light.colorscheme
+434c6a5ae74d9670cedd92d6562f05c0  usr/share/qqterm/color-schemes/Red Alert.colorscheme
+e75b66b9f0148410a4a32d1c298856be  usr/share/qqterm/color-schemes/Rose Pine Dawn.colorscheme
+dfc5985fd85c639ebc1dc22fededf516  usr/share/qqterm/color-schemes/Rose Pine.colorscheme
+f39ef7dfc4382f30bccc80e22a15f9bf  usr/share/qqterm/color-schemes/Solarized Dark.colorscheme
+b7e2738a9511a275d856ac75b7f8a380  usr/share/qqterm/color-schemes/Solarized Light.colorscheme
+6b27b5f12c747ba65c8f860aadd74385  usr/share/qqterm/color-schemes/Synthwave 84.colorscheme
+142ca4e3ed2269784e3fc316735e23e8  usr/share/qqterm/color-schemes/Tango Dark.colorscheme
+7613b0960d4f92268bed50c62d7e5507  usr/share/qqterm/color-schemes/Tango Light.colorscheme
+88f9d649e00389a95276ca634614a799  usr/share/qqterm/color-schemes/Tokyo Night Light.colorscheme
+44b4a1c7642de538d89a7cf658ba84d8  usr/share/qqterm/color-schemes/Tokyo Night Storm.colorscheme
+7a3218702f9089f9fb01e59a661e0ea5  usr/share/qqterm/color-schemes/Tokyo Night.colorscheme
+40a0cd847430b31630c75dabcd17df3f  usr/share/qqterm/color-schemes/Tomorrow Night Eighties.colorscheme
+65515a0f5c0c5b9619162338d12092bf  usr/share/qqterm/color-schemes/Tomorrow Night.colorscheme

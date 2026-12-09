@@ -1,0 +1,29 @@
+pkgname=dotool
+pkgver=1.5
+pkgrel=1
+pkgdesc="Command to simulate input anywhere via uinput (used by Gabbee dictation)"
+arch=(x86_64)
+url="https://sr.ht/~geb/dotool"
+license=(GPL-3.0-or-later)
+depends=(glibc libxkbcommon)
+makedepends=(go scdoc)
+build() {
+  rm -rf dotool-1.5
+  tar -xzf /build/sources/dotool-1.5.tar.gz
+  cd dotool-1.5
+  export GOPATH="$srcdir/go"
+  export GOCACHE="$srcdir/gocache"
+  ./build.sh
+}
+package() {
+  cd dotool-1.5
+  for bin in dotool dotoold dotoolc; do
+    p=$(find . -maxdepth 2 -type f -name "$bin" | head -n1)
+    if [ -n "$p" ]; then install -Dm755 "$p" "$pkgdir/usr/bin/$bin"; fi
+  done
+  r=$(find . -maxdepth 2 -type f -name "*.rules" | head -n1)
+  if [ -n "$r" ]; then install -Dm644 "$r" "$pkgdir/usr/lib/udev/rules.d/$(basename "$r")"; fi
+  m=$(find . -maxdepth 3 -type f -name "dotool.1" | head -n1)
+  if [ -n "$m" ]; then install -Dm644 "$m" "$pkgdir/usr/share/man/man1/dotool.1"; fi
+  test -x "$pkgdir/usr/bin/dotool"
+}

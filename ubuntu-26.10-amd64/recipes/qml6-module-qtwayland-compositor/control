@@ -1,0 +1,17 @@
+Package: qml6-module-qtwayland-compositor
+Source: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: amd64
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 487
+Depends: qml6-module-qtquick, libc6 (>= 2.14), libqt6core6t64 (>= 6.11.2+dfsg~), libqt6gui6 (>= 6.11.2+dfsg~), libqt6qml6 (>= 6.11.2+dfsg~), libqt6quick6 (>= 6.11.2+dfsg~), libqt6waylandcompositor6 (>= 6.6.0), libqt6waylandcompositoriviapplication6 (>= 6.8.2), libqt6waylandcompositorpresentationtime6 (>= 6.8.2), libqt6waylandcompositorwlshell6 (>= 6.8.2), libqt6waylandcompositorxdgshell6 (>= 6.8.2), libstdc++6 (>= 12), libwayland-server0 (>= 1.8.0), qt6-base-private-abi (= 6.11.2), qt6-declarative-private-abi (= 6.11.2), qt6-waylandcompositor-private-abi (= 6.11.2)
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 Wayland Compositor QML module
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ The Qt Wayland Compositor modules provide QML types that can be used to
+ create custom display servers supporting the Wayland protocol.

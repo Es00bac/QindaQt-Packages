@@ -1,0 +1,16 @@
+Package: qt6-wayland-doc
+Source: qt6-wayland
+Version: 6.11.2-1+qinda11
+Architecture: all
+Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Installed-Size: 1166
+Depends: qt6-base-doc
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.qt.io/developers/
+Description: Qt 6 wayland documentation
+ Qt is a cross-platform C++ application framework. Qt's primary feature
+ is its rich set of widgets that provide standard GUI functionality.
+ .
+ This package contains the documentation for the Qt 6 wayland.

@@ -1,0 +1,5 @@
+4e6f199fbcb0020988795e1d4b940e9d  usr/lib/x86_64-linux-gnu/qt6/qml/QtWayland/Client/TextureSharing/libwaylandtexturesharingplugin.so
+2006d4b7d0da455aa4c7414653c0018a  usr/lib/x86_64-linux-gnu/qt6/qml/QtWayland/Client/TextureSharing/plugins.qmltypes
+2659d2a168702fd017eef86e700f4232  usr/lib/x86_64-linux-gnu/qt6/qml/QtWayland/Client/TextureSharing/qmldir
+e344a4cc4323b5e5978d5811be82ac30  usr/share/doc/qml6-module-qtwayland-client-texturesharing/changelog.Debian.gz
+1231de5c969702d6760ef1a6a642d5c5  usr/share/doc/qml6-module-qtwayland-client-texturesharing/copyright

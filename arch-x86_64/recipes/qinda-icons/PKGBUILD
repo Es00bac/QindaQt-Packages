@@ -1,0 +1,22 @@
+pkgname=qinda-icons
+pkgver=1.0.0.20260928
+pkgrel=3
+pkgdesc="Seven Qinda icon families including Qinda Native"
+arch=(any)
+url="https://github.com/Es00bac/QindaThemes"
+license=(GPL-3.0-or-later)
+depends=(hicolor-icon-theme)
+makedepends=(cmake ninja)
+_commit=ec9320a0a6b3ffa6ccb0f51e83342f7395d73ef7
+build() {
+  rm -rf QindaThemes-${_commit}
+  tar -xzf /build/sources/qindathemes-icons-ec9320a0.tar.gz
+  cmake -B build -S QindaThemes-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DQINDA_THEMES_INSTALL_APPEARANCES=OFF \
+    -DQINDA_THEMES_INSTALL_ICONS=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

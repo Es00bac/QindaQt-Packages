@@ -1,0 +1,9 @@
+Package: qindaqt-printing
+Version: 1.0.0-1
+Architecture: all
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 32
+Depends: cups, cups-browsed, cups-filters, printer-driver-gutenprint, ipp-usb, avahi-daemon, system-config-printer, systemd
+Section: x11
+Priority: optional
+Description: QindaQt desktop printing target and presets

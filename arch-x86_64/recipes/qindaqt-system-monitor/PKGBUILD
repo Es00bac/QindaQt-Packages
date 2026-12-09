@@ -1,0 +1,22 @@
+pkgname=qindaqt-system-monitor
+pkgver=0.1.0.20261116
+pkgrel=2
+pkgdesc="QindaQt system monitor: dense QindaTK dashboard with detachable panels"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaQt"
+license=(GPL-3.0-or-later)
+depends=(qindaqt-desktop qindatk qt6-base qt6-declarative qt6-svg fontconfig)
+_commit=93ed2f375e30e1f6ba6df89fe90381b0f557ea1d
+build() {
+  rm -rf QindaQt-${_commit}
+  tar -xzf /build/sources/qindaqt-93ed2f375.tar.gz
+  cmake -B build -S QindaQt-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    -DQINDAQT_BUILD_SHELL=OFF -DQINDAQT_BUILD_PRODUCTION_SHELL=OFF -DQINDAQT_BUILD_KWIN_PLUGIN=OFF \
+    -DQINDAQT_BUILD_VIEWER=OFF -DQINDAQT_BUILD_SYSTEM_MONITOR=ON \
+    -DQINDAQT_ENABLE_STRICT_WARNINGS=OFF -DKDE_INSTALL_LIBEXECDIR=lib
+  cmake --build build --target qindaqt-system-monitor
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build --component SystemMonitor
+}

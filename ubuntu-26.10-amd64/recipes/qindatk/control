@@ -1,0 +1,9 @@
+Package: qindatk
+Version: 0.1.0+r27-2
+Architecture: amd64
+Maintainer: QindaQt Packaging <packaging@qindaqt.org>
+Installed-Size: 135576
+Depends: libasound2t64 (>= 1.0.16), libavcodec62 (>= 7:8.1.2), libavformat62 (>= 7:8.1.2), libavutil60 (>= 7:8.1.2), libc6 (>= 2.44), libgcc-s1 (>= 7), liblcms2-2 (>= 2.6), libpoppler-qt6-3t64 (>= 0.24.5), libqt6core6t64 (>= 6.11.2), libqt6dbus6 (>= 6.8.2), libqt6gui6 (>= 6.11.2), libqt6network6 (>= 6.7.2), libqt6qml6 (>= 6.10.2), libqt6quick3d6 (>= 6.6.1), libqt6quick6 (>= 6.7.2), libqt6quickcontrols2-6 (>= 6.6.0), libqt6svg6 (>= 6.6.0), libsqlite3-0 (>= 3.20.0), libstdc++6 (>= 14), libswresample6 (>= 7:8.1.2), libswscale9 (>= 7:8.1.2), libvterm0 (>= 0.3.1), qt6-base-private-abi (= 6.11.2), qt6-declarative-private-abi (= 6.11.2), qt6-svg-private-abi (= 6.11.2), python3, libqt6sql6-sqlite
+Section: x11
+Priority: optional
+Description: QindaTK shared Qt6/QML toolkit with QindaQt integration

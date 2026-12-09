@@ -1,0 +1,20 @@
+pkgname=qindafirewall
+pkgver=0.1.0.20261031
+pkgrel=4
+pkgdesc="QindaFirewall - firewall settings and break-in alerts in plain English"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaFirewall"
+license=(GPL-3.0-or-later)
+depends=(qindaqt-desktop qindatk qt6-base qt6-declarative polkit iproute2 hwdata systemd nftables)
+optdepends=("ufw: alternative firewall backend")
+_commit=5d871924c9f70ecd6c3e0b446299787581dcd9af
+build() {
+  rm -rf QindaFirewall-${_commit}
+  tar -xzf /build/sources/qindafirewall-5d871924c.tar.gz
+  cmake -B build -S QindaFirewall-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

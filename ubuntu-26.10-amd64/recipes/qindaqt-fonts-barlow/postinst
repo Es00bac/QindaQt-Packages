@@ -1,0 +1,3 @@
+#!/bin/sh
+set -e
+fc-cache -f /usr/share/fonts/truetype/barlow 2>/dev/null || true

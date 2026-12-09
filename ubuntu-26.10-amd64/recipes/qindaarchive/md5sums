@@ -1,0 +1,6 @@
+5453bf2fa8b2df648da4a79643f6658c  usr/bin/qindaarchive
+cf0e7eba2898f22e03d543d94508ccc3  usr/share/applications/org.qinda.QindaArchive.desktop
+95421652936ad743e8f41eeba2c87393  usr/share/icons/hicolor/scalable/apps/qindaarchive.svg
+003bce4d15535e9613baac34169b0368  usr/share/kio/servicemenus/qindaarchive-compress-servicemenu.desktop
+c0ca848cbc5ce9154a68263ed57d706c  usr/share/kio/servicemenus/qindaarchive-servicemenu.desktop
+0eef6be1587b5087e516bb511f81881b  usr/share/metainfo/org.qinda.QindaArchive.metainfo.xml

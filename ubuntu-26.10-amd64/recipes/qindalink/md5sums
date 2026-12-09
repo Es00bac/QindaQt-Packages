@@ -1,0 +1,9 @@
+51ccf81f9cdd1f2ad7c4f41e18939bb2  etc/xdg/autostart/qindaqt-link-service.desktop
+6595ecf7fb105ffb0912e47669c7a776  usr/bin/qindaqt-link
+a478674c875dd7e7bca29261dc076ef8  usr/bin/qindaqt-link-mirror
+c75a3f524a54bda164abd980d651a1f8  usr/bin/qindaqt-link-service
+96c65205eb82b33e7a2e45124c96b352  usr/lib/systemd/user/qindaqt-link-service.service
+ac2fdba34abf08e3f3cfe376448cde72  usr/share/applications/org.qindaqt.Link.desktop
+d299c7f4efc3ec931787418aafce9493  usr/share/dbus-1/interfaces/org.qindaqt.Link1.xml
+dcb69ae9a7ae31e4e6ba5e670b0e2bea  usr/share/dbus-1/services/org.qindaqt.Link1.service
+eff3021958f4cf2603aceb5d53581cea  usr/share/icons/hicolor/scalable/apps/org.qindaqt.Link.svg

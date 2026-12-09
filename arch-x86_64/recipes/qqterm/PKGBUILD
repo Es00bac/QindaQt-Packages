@@ -1,0 +1,19 @@
+pkgname=qqterm
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="QQ_Term - QindaTK terminal for the QindaQt desktop"
+arch=(x86_64)
+url="https://github.com/Es00bac/QindaQt_Apps"
+license=(GPL-3.0-or-later)
+depends=(qindaqt-desktop qindatk qt6-base qt6-declarative kwindowsystem wqy-microhei)
+_commit=215554ed20982ae9419884176376f693ce1d5272
+build() {
+  rm -rf QindaQt_Apps-${_commit}
+  tar -xzf /build/sources/qqterm-215554ed2.tar.gz
+  cmake -B build -S QindaQt_Apps-${_commit} -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
