@@ -12,6 +12,44 @@ cp -f "$DEST/fedora-45-x86_64/verification-report.txt"   "$GHDIR/verification-re
 
 GH_TOKEN="$(gh auth token)"
 export GH_TOKEN
+UPLOAD_RELAY_HOST="${UPLOAD_RELAY_HOST:-}"
+
+stage_to_relay() {
+  local asset="$1" name="$2" local_sha="$3"
+  ssh -n "$UPLOAD_RELAY_HOST" 'mkdir -p /tmp/qinda-gh-relay'
+  local remote_sha
+  remote_sha="$(ssh -n "$UPLOAD_RELAY_HOST" "test -f '/tmp/qinda-gh-relay/${name}' && sha256sum '/tmp/qinda-gh-relay/${name}' | awk '{print \$1}'" 2>/dev/null || true)"
+  if [ "$remote_sha" = "$local_sha" ]; then
+    echo ">>> Relay already has verified ${name} (${local_sha:0:12}...), reusing."
+    return 0
+  fi
+  local r_attempt=1
+  while [ "$r_attempt" -le 15 ]; do
+    echo ">>> Staging ${name} to ${UPLOAD_RELAY_HOST} via resumable rsync (attempt ${r_attempt}/15)..."
+    if rsync -a --partial --append-verify --timeout=60 \
+        -e "ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=6 -o Compression=no" \
+        "$asset" "${UPLOAD_RELAY_HOST}:/tmp/qinda-gh-relay/${name}"; then
+      remote_sha="$(ssh -n "$UPLOAD_RELAY_HOST" "sha256sum '/tmp/qinda-gh-relay/${name}' | awk '{print \$1}'")"
+      if [ "$remote_sha" = "$local_sha" ]; then
+        echo ">>> Verified staged ${name} SHA-256 on ${UPLOAD_RELAY_HOST} (${remote_sha:0:12}...)."
+        return 0
+      fi
+      echo ">>> Checksum mismatch after append-verify on relay, delta-repairing..." >&2
+      rsync -ac --inplace --timeout=60 \
+        -e "ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=6 -o Compression=no" \
+        "$asset" "${UPLOAD_RELAY_HOST}:/tmp/qinda-gh-relay/${name}" || true
+      remote_sha="$(ssh -n "$UPLOAD_RELAY_HOST" "sha256sum '/tmp/qinda-gh-relay/${name}' | awk '{print \$1}'")"
+      if [ "$remote_sha" = "$local_sha" ]; then
+        echo ">>> Delta-repaired and verified ${name} SHA-256 on ${UPLOAD_RELAY_HOST}."
+        return 0
+      fi
+    fi
+    echo ">>> Rsync interrupted for ${name}, resuming in 3s..." >&2
+    sleep 3
+    r_attempt=$((r_attempt + 1))
+  done
+  return 1
+}
 
 upload_retry() {
   local repo="$1" tag="$2" asset="$3"
@@ -40,6 +78,14 @@ for a in json.load(sys.stdin).get("assets", []):
     gh api -X DELETE "repos/${repo}/releases/assets/${existing_id}" >/dev/null || true
   fi
 
+  local use_relay=0
+  if [ -n "$UPLOAD_RELAY_HOST" ] && [ "$local_size" -gt 52428800 ]; then
+    local local_sha
+    local_sha="$(sha256sum "$asset" | awk '{print $1}')"
+    stage_to_relay "$asset" "$name" "$local_sha"
+    use_relay=1
+  fi
+
   local attempt=1
   local enc_name
   enc_name="$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$name")"
@@ -48,32 +94,57 @@ for a in json.load(sys.stdin).get("assets", []):
   resp_file="$(mktemp /tmp/gh-upload-resp-XXXXXX.json)"
 
   while [ "$attempt" -le 8 ]; do
-    local extra_opts=(--http1.1)
-    if [ "$attempt" -ge 3 ] && [ "$attempt" -le 4 ]; then
-      extra_opts=(--http1.1 --tlsv1.2 --limit-rate 8M)
-    elif [ "$attempt" -ge 5 ]; then
-      extra_opts=(--http1.1 --tlsv1.2 --limit-rate 5M)
+    local ok=0
+    if [ "$use_relay" -eq 1 ]; then
+      echo ">>> Uploading ${name} (${local_size} bytes) to ${repo}@${tag} from ${UPLOAD_RELAY_HOST} (attempt ${attempt}/8)..."
+      if printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN" | \
+          ssh "$UPLOAD_RELAY_HOST" \
+            "curl --fail-with-body --show-error --silent --http1.1 -K - -X POST \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              -H 'Content-Type: application/octet-stream' \
+              -H 'Content-Length: ${local_size}' \
+              -H 'Expect:' \
+              -T '/tmp/qinda-gh-relay/${name}' \
+              '${url}'" > "$resp_file"; then
+        ok=1
+      fi
+    else
+      local extra_opts=(--http1.1)
+      if [ "$attempt" -ge 3 ] && [ "$attempt" -le 4 ]; then
+        extra_opts=(--http1.1 --tlsv1.2 --limit-rate 8M)
+      elif [ "$attempt" -ge 5 ]; then
+        extra_opts=(--http1.1 --tlsv1.2 --limit-rate 5M)
+      fi
+      echo ">>> Uploading ${name} (${local_size} bytes) to ${repo}@${tag} via curl ${extra_opts[*]} (attempt ${attempt}/8)..."
+      if curl --fail-with-body --show-error --silent "${extra_opts[@]}" \
+          -X POST \
+          -H "Authorization: Bearer ${GH_TOKEN}" \
+          -H "Accept: application/vnd.github+json" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          -H "Content-Type: application/octet-stream" \
+          -H "Content-Length: ${local_size}" \
+          -H "Expect:" \
+          -T "$asset" \
+          "$url" -o "$resp_file"; then
+        ok=1
+      fi
     fi
-    echo ">>> Uploading ${name} (${local_size} bytes) to ${repo}@${tag} via curl ${extra_opts[*]} (attempt ${attempt}/8)..."
-    if curl --fail-with-body --show-error --silent "${extra_opts[@]}" \
-        -X POST \
-        -H "Authorization: Bearer ${GH_TOKEN}" \
-        -H "Accept: application/vnd.github+json" \
-        -H "X-GitHub-Api-Version: 2022-11-28" \
-        -H "Content-Type: application/octet-stream" \
-        -H "Content-Length: ${local_size}" \
-        -H "Expect:" \
-        -T "$asset" \
-        "$url" -o "$resp_file"; then
+
+    if [ "$ok" -eq 1 ]; then
       local up_state up_size
       read -r up_state up_size <<< "$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("state",""), d.get("size",0))' "$resp_file")"
       if [ "$up_state" = "uploaded" ] && [ "$up_size" = "$local_size" ]; then
         echo ">>> Verified uploaded ${name} (${up_size} bytes)."
         rm -f "$resp_file"
+        if [ "$use_relay" -eq 1 ] && [ "$local_size" -gt 600000000 ]; then
+          ssh -n "$UPLOAD_RELAY_HOST" "rm -f '/tmp/qinda-gh-relay/${name}'" >/dev/null 2>&1 || true
+        fi
         return 0
       fi
       echo ">>> Unexpected upload response state=${up_state} size=${up_size}" >&2
     fi
+
     local stale_id
     stale_id="$(gh api "repos/${repo}/releases/tags/${tag}" | python3 -c '
 import json, sys
@@ -108,7 +179,13 @@ ensure_release() {
 }
 
 NOTES=$(mktemp -d /tmp/gh-notes-XXXXXX)
-trap 'rm -rf "$NOTES"' EXIT
+cleanup_all() {
+  rm -rf "$NOTES"
+  if [ -n "${UPLOAD_RELAY_HOST:-}" ]; then
+    ssh -n "$UPLOAD_RELAY_HOST" 'rm -rf /tmp/qinda-gh-relay' >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup_all EXIT
 
 # 1. UBUNTU 26.10
 cat > "$NOTES/ubuntu.md" <<'EOF'
