@@ -86,6 +86,7 @@ cat > "$STAGE/index.html" <<'EOF'
 </head>
 <body>
 <main>
+  <p style="margin:0 0 .75rem;font-size:.92rem"><a href="https://sloom.studio/qindaqt/">&larr; QindaQt Website</a> &middot; <a href="https://sloom.studio/qindaqt/docs/install/">Full Install Docs (Ubuntu, Arch, Fedora, Gentoo)</a></p>
   <h1>QindaQt Package Repository Mirrors</h1>
   <p class="sub">
     Native repositories for the full <strong>QindaQt Wayland Desktop Suite</strong>
