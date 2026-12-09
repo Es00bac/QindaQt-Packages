@@ -10,21 +10,89 @@ cp -f "$DEST/ubuntu-26.10-amd64/verification-report.txt" "$GHDIR/verification-re
 cp -f "$DEST/arch-x86_64/verification-report.txt"        "$GHDIR/verification-report.arch-x86_64.txt"
 cp -f "$DEST/fedora-45-x86_64/verification-report.txt"   "$GHDIR/verification-report.fedora-45-x86_64.txt"
 
+GH_TOKEN="$(gh auth token)"
+export GH_TOKEN
+
 upload_retry() {
   local repo="$1" tag="$2" asset="$3"
-  local attempt=1
-  while [ "$attempt" -le 5 ]; do
-    echo ">>> Uploading $(basename "$asset") to ${repo}@${tag} (attempt $attempt/5)..."
-    if gh release upload "$tag" "$asset" -R "$repo" --clobber; then
+  local name local_size rel_json rel_id existing_line existing_id existing_state existing_size
+  name="$(basename "$asset")"
+  local_size="$(stat -c %s "$asset")"
+
+  rel_json="$(gh api "repos/${repo}/releases/tags/${tag}")"
+  rel_id="$(printf "%s" "$rel_json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')"
+  existing_line="$(printf "%s" "$rel_json" | python3 -c '
+import json, sys
+name = sys.argv[1]
+for a in json.load(sys.stdin).get("assets", []):
+    if a.get("name") == name:
+        print(a["id"], a.get("state", ""), a.get("size", 0))
+        break
+' "$name")"
+
+  if [ -n "$existing_line" ]; then
+    read -r existing_id existing_state existing_size <<< "$existing_line"
+    if [ "$existing_state" = "uploaded" ] && [ "$existing_size" = "$local_size" ]; then
+      echo ">>> Already uploaded ${name} (${local_size} bytes) on ${repo}@${tag}, skipping."
       return 0
     fi
-    echo ">>> Upload transient failure for $(basename "$asset"), retrying in 5s..." >&2
+    echo ">>> Removing incomplete/mismatched asset ${name} (id=${existing_id}, state=${existing_state}, size=${existing_size})..."
+    gh api -X DELETE "repos/${repo}/releases/assets/${existing_id}" >/dev/null || true
+  fi
+
+  local attempt=1
+  local enc_name
+  enc_name="$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$name")"
+  local url="https://uploads.github.com/repos/${repo}/releases/${rel_id}/assets?name=${enc_name}"
+  local resp_file
+  resp_file="$(mktemp /tmp/gh-upload-resp-XXXXXX.json)"
+
+  while [ "$attempt" -le 8 ]; do
+    local extra_opts=(--http1.1)
+    if [ "$attempt" -ge 3 ] && [ "$attempt" -le 4 ]; then
+      extra_opts=(--http1.1 --tlsv1.2 --limit-rate 8M)
+    elif [ "$attempt" -ge 5 ]; then
+      extra_opts=(--http1.1 --tlsv1.2 --limit-rate 5M)
+    fi
+    echo ">>> Uploading ${name} (${local_size} bytes) to ${repo}@${tag} via curl ${extra_opts[*]} (attempt ${attempt}/8)..."
+    if curl --fail-with-body --show-error --silent "${extra_opts[@]}" \
+        -X POST \
+        -H "Authorization: Bearer ${GH_TOKEN}" \
+        -H "Accept: application/vnd.github+json" \
+        -H "X-GitHub-Api-Version: 2022-11-28" \
+        -H "Content-Type: application/octet-stream" \
+        -H "Content-Length: ${local_size}" \
+        -H "Expect:" \
+        -T "$asset" \
+        "$url" -o "$resp_file"; then
+      local up_state up_size
+      read -r up_state up_size <<< "$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("state",""), d.get("size",0))' "$resp_file")"
+      if [ "$up_state" = "uploaded" ] && [ "$up_size" = "$local_size" ]; then
+        echo ">>> Verified uploaded ${name} (${up_size} bytes)."
+        rm -f "$resp_file"
+        return 0
+      fi
+      echo ">>> Unexpected upload response state=${up_state} size=${up_size}" >&2
+    fi
+    local stale_id
+    stale_id="$(gh api "repos/${repo}/releases/tags/${tag}" | python3 -c '
+import json, sys
+name = sys.argv[1]
+for a in json.load(sys.stdin).get("assets", []):
+    if a.get("name") == name and a.get("state") != "uploaded":
+        print(a["id"])
+        break
+' "$name" || true)"
+    if [ -n "$stale_id" ]; then
+      gh api -X DELETE "repos/${repo}/releases/assets/${stale_id}" >/dev/null 2>&1 || true
+    fi
+    echo ">>> Upload transient failure for ${name}, retrying in 5s..." >&2
     sleep 5
     attempt=$((attempt + 1))
   done
+  rm -f "$resp_file"
   return 1
 }
-
 ensure_release() {
   local repo="$1" tag="$2" title="$3" notes_file="$4" target="${5:-}" latest_flag="${6:-}"
   if gh release view "$tag" -R "$repo" >/dev/null 2>&1; then
